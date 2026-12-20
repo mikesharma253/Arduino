@@ -1,0 +1,113 @@
+
+#include <SoftwareSerial.h>
+
+// L298N Motor Driver Pins
+const int ENA = 5;
+const int IN1 = 8;
+const int IN2 = 9;
+const int IN3 = 10;
+const int IN4 = 11;
+const int ENB = 6;
+
+// Motor Speed (0-255)
+const int motorSpeed = 180;
+
+// HC-06 Bluetooth
+SoftwareSerial bluetooth(2, 3);
+
+void setup() {
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
+  bluetooth.begin(9600);
+  Serial.begin(9600);
+
+  stopCar();
+}
+
+void loop() {
+  if (bluetooth.available()) {
+    char command = bluetooth.read();
+
+    switch (command) {
+      case 'F':
+      case 'f':
+        forward();
+        break;
+
+      case 'B':
+      case 'b':
+        backward();
+        break;
+
+      case 'L':
+      case 'l':
+        left();
+        break;
+
+      case 'R':
+      case 'r':
+        right();
+        break;
+
+      case 'S':
+      case 's':
+        stopCar();
+        break;
+    }
+  }
+}
+
+void forward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  analogWrite(ENA, motorSpeed);
+  analogWrite(ENB, motorSpeed);
+}
+
+void backward() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  analogWrite(ENA, motorSpeed);
+  analogWrite(ENB, motorSpeed);
+}
+
+void left() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  analogWrite(ENA, motorSpeed);
+  analogWrite(ENB, motorSpeed);
+}
+
+void right() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  analogWrite(ENA, motorSpeed);
+  analogWrite(ENB, motorSpeed);
+}
+
+void stopCar() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+}
