@@ -4,7 +4,9 @@ HEY GUYS!
 
 Its me MIKE!
 
+**a small thing to share**
 This time, I built a fourwheel Bluetooth controlled car using Arduino. The car can move forward, backward, left and right using commands from a smartphone.
+As its my first hardware project i made some mistakes like i broke the mount panel i misplaced the wires and also more mistakes BUT i didn't gave up on hardware and now in here with my first ever hardware project
 
 ## Components Used (BOM)
 
